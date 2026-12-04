@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Serena Xing — B2B Solutions, Growth Marketing and AI Workflow Design.">
+  <title>Serena Xing | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #202124;
+      --muted: #707783;
+      --line: #e8e9ed;
+      --blue: #3568e8;
+      --blue-light: #edf2ff;
+      --max: 1060px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250,250,250,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -.6px;
+    }
+
+    .brand span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .hero {
+      padding: 112px 0 92px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 24px 0 20px;
+      font-size: clamp(46px, 8vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -4px;
+      font-weight: 750;
+    }
+
+    h1 span { color: var(--blue); }
+
+    .hero-description {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 19px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 650;
+      transition: .2s ease;
+    }
+
+    .button.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    section { padding: 82px 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .section-number {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 29px;
+      letter-spacing: -1px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 60px;
+    }
+
+    .about-copy {
+      color: #535b66;
+      font-size: 15px;
+    }
+
+    .about-copy p { margin-top: 0; }
+
+    .info-card {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .info-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .info-row:last-child { border-bottom: 0; }
+
+    .info-label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .experience-list { border-top: 1px solid var(--line); }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 12px;
+      padding-top: 5px;
+    }
+
+    h3 {
+      margin: 0 0 5px;
+      font-size: 18px;
+      letter-spacing: -.3px;
+    }
+
+    .company {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .experience-item p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      min-height: 245px;
+      padding: 27px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: .2s ease;
+    }
+
+    .project-card:hover {
+      border-color: #bdcbf5;
+      transform: translateY(-3px);
+    }
+
+    .project-type {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      margin-top: 19px;
+      font-size: 19px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 19px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      background: var(--blue-light);
+      border-radius: 4px;
+      color: #4965a8;
+      font-size: 11px;
+    }
+
+    .growth {
+      background: #f1f4fb;
+    }
+
+    .growth-content {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .growth-copy p {
+      color: #626b78;
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 23px;
+      background: white;
+      border: 1px solid #e6eaf2;
+      border-radius: 9px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--blue);
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contact {
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      max-width: 520px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .container { width: min(100% - 36px, var(--max)); }
+      nav { min-height: 62px; }
+      .nav-links { gap: 13px; font-size: 11px; }
+      .hero { padding: 78px 0 65px; }
+      h1 { letter-spacing: -2.5px; }
+      section { padding: 62px 0; }
+      .about-grid, .growth-content { grid-template-columns: 1fr; gap: 25px; }
+      .experience-item { grid-template-columns: 1fr; gap: 5px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .contact h2 { font-size: 30px; }
+    }
+
+    @media (max-width: 420px) {
+      .nav-links { gap: 9px; }
+      .nav-links a { font-size: 10px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 16px; }
+      .stat strong { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#home">Serena<span>.</span></a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">Personal Portfolio</div>
+        <h1>Hi, I'm <span>Serena</span> Xing.</h1>
+        <p class="hero-description">
+          With a background in Network Engineering, I work across B2B
+          solutions, growth marketing, and AI-powered workflow design.
+          I'm interested in connecting technology with real business needs
+          and creating practical solutions that deliver value.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore My Work ↗</a>
+          <a class="button" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-number">01 /</span>
+          <h2>About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I'm a technology-oriented professional with a bachelor's
+              degree in Network Engineering. My experience spans enterprise
+              product solutions, digital growth, data analysis, and
+              AI-assisted workflows.
+            </p>
+            <p>
+              I enjoy understanding how products solve real problems,
+              exploring user needs, and turning ideas into practical
+              outcomes. I'm particularly interested in B2B technology,
+              international business, and the application of AI in
+              everyday workflows.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-row">
+              <span class="info-label">Education</span>
+              Xi'an University of Posts & Telecommunications
+            </div>
+            <div class="info-row">
+              <span class="info-label">Major</span>
+              Network Engineering
+            </div>
+            <div class="info-row">
+              <span class="info-label">Language</span>
+              Chinese · English (CET-6)
+            </div>
+            <div class="info-row">
+              <span class="info-label">Interests</span>
+              B2B Technology · Growth · AI Applications
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-number">02 /</span>
+          <h2>Experience</h2>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-item">
+            <div class="date">2024.01 — 2025.01</div>
+            <div>
+              <h3>B2B Product Solutions</h3>
+              <div class="company">Beijing WINICSSEC</div>
+              <p>
+                Worked on enterprise security solutions, customer
+                requirements analysis, product documentation, and
+                cross-functional project coordination. Supported
+                sales teams with product materials and solution content.
+              </p>
+            </div>
+          </article>
+
+          <article class="experience-item">
+            <div class="date">2023.06 — 2023.10</div>
+            <div>
+              <h3>B2B Growth Operations · Intern</h3>
+              <div class="company">XMIRROR</div>
+              <p>
+                Supported open-source product promotion and user growth
+                through content operations, SEO, and developer community
+                engagement across platforms such as Gitee and GitHub.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-number">03 /</span>
+          <h2>Selected Projects</h2>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-type">AI & Data Analysis</div>
+            <h3>AI-Powered ETF Analysis Workflow</h3>
+            <p>
+              Built a workflow to collect ETF market data, calculate
+              capital-flow indicators, and generate AI-assisted analytical
+              reports. Designed to reduce manual data processing and
+              support investment research.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">DeepSeek API</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-type">B2B Solutions</div>
+            <h3>Enterprise Security Solutions</h3>
+            <p>
+              Participated in enterprise security product solutions,
+              translating customer and business requirements into
+              product documentation and practical solution materials.
+            </p>
+            <div class="tags">
+              <span class="tag">B2B</span>
+              <span class="tag">Requirements Analysis</span>
+              <span class="tag">Product Solutions</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-type">Content & Growth</div>
+            <h3>Social Media Growth Case</h3>
+            <p>
+              Independently operated an orthodontics-focused social media
+              account, creating content around user pain points and
+              connecting content engagement with business conversion.
+            </p>
+            <div class="tags">
+              <span class="tag">Content Strategy</span>
+              <span class="tag">User Growth</span>
+              <span class="tag">Conversion</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-type">AI Applications</div>
+            <h3>AI-Assisted Workflow Design</h3>
+            <p>
+              Explored practical AI applications by combining structured
+              data processing, automation, and large language model APIs
+              to improve recurring analytical tasks.
+            </p>
+            <div class="tags">
+              <span class="tag">AI Workflow</span>
+              <span class="tag">Automation</span>
+              <span class="tag">LLM API</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="growth" id="growth">
+      <div class="container">
+        <div class="growth-content">
+          <div class="growth-copy">
+            <div class="section-heading">
+              <span class="section-number">04 /</span>
+              <h2>Growth Marketing</h2>
+            </div>
+            <p>
+              One of my most hands-on growth experiences was independently
+              operating a social media account focused on orthodontics.
+              By creating practical, user-oriented content, I built an
+              audience and helped connect online interest with offline
+              clinic conversions.
+            </p>
+            <p>
+              This experience gave me a practical understanding of content
+              strategy, audience needs, lead generation, and conversion.
+            </p>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>5K+</strong>
+              <span>Followers</span>
+            </div>
+            <div class="stat">
+              <strong>540K+</strong>
+              <span>Views on top post</span>
+            </div>
+            <div class="stat">
+              <strong>60+</strong>
+              <span>Posts and videos</span>
+            </div>
+            <div class="stat">
+              <strong>¥320K+</strong>
+              <span>Attributed business revenue</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="eyebrow">Contact</div>
+        <h2>Let's connect.</h2>
+        <p>
+          Interested in B2B technology, growth, and practical AI
+          applications? Feel free to reach out.
+        </p>
+        <a class="button primary"
+           href="mailto:Journey32145@163.com">
+          Email Me ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Serena Xing</span>
+      <span>Built with curiosity and creativity.</span>
+    </div>
+  </footer>
+</body>
+</html>
